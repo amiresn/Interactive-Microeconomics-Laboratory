@@ -50,11 +50,11 @@ node tests/run.cjs
 git diff --stat
 ```
 
-Review `data/verified.js` and `docs/Presentation.html` before committing. Update the quick links and relevant English or Persian guides if a published path or example changes. The reference table provides help and expected values. Live results still come from the calculation engine.
+Review `data/verified.js` and `docs/Presentation.html` before committing. Update the quick links and relevant documentation if a published path or example changes. The reference table provides help and expected values. Live results still come from the calculation engine.
 
 ## Optional batch export
 
-To reproduce the full slide asset pack mentioned in the [presentation handoff](PRESENTATION_HANDOFF.md), run the main tests followed by `python3 tools/assets.py`. This optional script requires Python 3.9+, PyGObject, GdkPixbuf and an SVG loader. It writes a manifest and SVG/PNG pairs under `presentation_assets/`, plus a local `PRESENTATION_ASSETS.zip`. These outputs are excluded from Git. For one diagram, use the download menu on the diagram itself.
+To generate the full slide asset pack, run the main tests followed by `python3 tools/assets.py`. This optional script requires Python 3.9+, PyGObject, GdkPixbuf and an SVG loader. It writes a manifest and SVG/PNG pairs under `presentation_assets/`, plus a local `PRESENTATION_ASSETS.zip`. These outputs are excluded from Git. For one diagram, use the download menu on the diagram itself.
 
 ## Public distribution
 
