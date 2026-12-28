@@ -144,6 +144,7 @@ function sources() {
         ['MATHEMATICAL_MODELS', 'Mathematical models'],
         ['NUMERICAL_METHODS', 'Numerical methods'],
         ['LIMITATIONS', 'Model and interaction limits'],
+        ['DEVELOPMENT', 'Development and verification'],
     ];
     const link = (path, text) => `<a href="${path}" target="_blank" rel="noopener">${text} ↗</a>`;
     return card('Primary reference', `<p>James M. Henderson and Richard E. Quandt, <i>Microeconomic Theory: A Mathematical Approach</i>, McGraw-Hill, 1958. Chapter 7, Welfare Economics, pp. 201–208. Section 7-1 starts on p. 202.</p>

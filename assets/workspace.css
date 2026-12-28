@@ -105,4 +105,3 @@ input[type=range]{--pct:50%}
 @media(max-width:1020px){.workbar{gap:8px}.focused .demo>.link{position:static!important}}
 @media(max-width:520px){.tools button.question{margin:0 4px}.workbar button{padding:4px 6px}.controlmeta{font-size:12px}.slider{gap:4px}}
 @media print{.reopen,.question,.demo button,.workbar,.focusbar{display:none!important}}
-
