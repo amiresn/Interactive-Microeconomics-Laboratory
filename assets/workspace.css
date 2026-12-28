@@ -1,0 +1,108 @@
+/* A separately scrolling inspector keeps the chart in view. */
+.workbar,.workbar>.row,.focusbar,.dock .row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.workbar{justify-content:space-between;margin-bottom:20px}
+.workbar button,.dock button,.focusbar button,.demo button{font-size:12px;padding:5px 8px;min-height:30px}
+.workspace,.present .workspace{grid-template-columns:minmax(0,1fr) min(var(--dock,336px),40vw)}
+.side{display:block;position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;border-radius:14px}
+.unpinned:not(.focused) .side{position:relative;max-height:none;overflow:visible}
+.controls{margin:0;padding:0 12px 12px}
+.dock{position:sticky;top:0;background:var(--paper);z-index:3;padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.docktitle{flex:1;font-size:14px}
+.controls details{padding:9px 0;margin:0}
+.controls details.validation{padding:6px 0 0;max-height:36vh;overflow:auto;font-size:12px}
+.validation>summary{color:var(--accent);position:sticky;top:0;background:var(--paper);padding:4px 0}
+.validation .check{display:block}
+.validation table{font-size:12px}
+.notice{white-space:normal;text-align:left;width:100%;margin:4px 0;background:var(--pale)}
+.controlmeta{display:block;color:var(--quiet);margin-top:4px}
+.problem,.intro,.guideInline{padding:14px;background:var(--pale);border-left:3px solid var(--accent);border-radius:8px;margin-bottom:12px}
+.problem{border-color:#d45e4e}
+.bad,[aria-invalid=true]{color:#ce4e36;border-color:#ce4e36}
+.param .between>b{flex:1}
+.accented{background:var(--pale);border-radius:8px;padding:8px}
+.affected{outline:2px solid var(--accent);outline-offset:-2px}
+.tools,.plot .between{flex-wrap:wrap}
+.tools button[data-act^=focusGraph]{width:auto;margin-right:4px;font-size:12px;color:var(--accent)}
+button.question,.tools button.question{border-radius:100%;padding:0;width:19px;height:19px;min-height:19px;min-width:19px;vertical-align:middle;font-size:12px;line-height:1;color:var(--accent);background:var(--pale);margin:0 3px}
+#guide,#hint{position:fixed;z-index:101;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 40px #17294429;border-radius:12px;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+#guide{left:10px;bottom:10px;padding:19px;width:min(410px,94vw);max-height:78dvh}
+#hint{width:min(310px,95vw);padding:12px 14px;font-size:13px;max-height:35dvh}
+.reopen{display:none;position:fixed;right:16px;bottom:18px;z-index:20}
+.folded .side,.focused[data-view="Graph only"] .side,.focused[data-view=Calculations] .side,.focused[data-view=Interpretation] .side{position:static;overflow:visible}
+.folded .workspace,.focused[data-view="Graph only"] .workspace,.focused[data-view=Calculations] .workspace,.focused[data-view=Interpretation] .workspace{grid-template-columns:minmax(0,1fr)}
+.folded .controls,.focused[data-view="Graph only"] .controls,.focused[data-view=Calculations] .controls,.focused[data-view=Interpretation] .controls{display:none}
+.folded .reopen{display:block}
+.focused #rail,.focused .tabs,.focused .title,.focused .subtitle,.focused #bar,.focused .change,.focused .workbar,.focused main>details,body[data-experience=Presentation] #rail{display:none!important}
+.focused #shell,body[data-experience=Presentation] #shell{margin-left:0}
+.focused main{padding-top:10px}
+.focused article>*{display:none}
+.focused article>.chosen,.focused article>.focusbar,.focused article>.demo,.focused[data-view=Calculations] article>.calc,.focused[data-view=Calculations] article>.proof,.focused[data-view=Calculations] article>.stats,.focused[data-view=Interpretation] article>.insight,.focused[data-view=Interpretation] article>.intro,.focused article>.problem,.focused article>.invalid{display:block}
+.focused[data-view=Parameters] article>.stats,.focused[data-view=Validation] article>.stats{display:grid}
+.focusbar{margin-bottom:10px}
+.focused .chart{height:min(68vh,750px)}
+.focused article>.demo{padding:10px 15px;margin-bottom:10px;font-size:14px}
+.demo p{margin:3px auto}
+.focused article:has(.demo) .chart{height:min(45vh,575px)}
+.focused[data-view=Validation] .controls>:not(.dock),.focused[data-view=Validation] .dock>.row{display:none}
+.focused[data-view=Validation] .controls .validation{max-height:80vh}
+body[data-experience=Presentation]{font-size:18px}
+body[data-experience=Presentation] .controls,body[data-experience=Presentation] .param{font-size:15px}
+body[data-experience=Presentation] .chart text{font-size:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:820px){
+ .workspace,.present .workspace{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;overflow:visible;max-height:none}
+ .controls{display:none}
+ .reopen{display:block}
+ .drawer .controls{display:block;position:fixed;z-index:41;inset:auto 0 0 auto;width:min(420px,100%);max-height:68dvh;overflow:auto;box-shadow:0 -4px 40px #0003}
+ .drawer .reopen{display:none}
+ .focused .chart,.focused article:has(.demo) .chart{height:auto}
+ .workbar{margin-bottom:8px}
+}
+@media print{.workspace{display:block}.side,.workbar,.focusbar,#guide,#hint{display:none!important}}
+
+/* Keep small controls on a single line without shrinking quantitative displays. */
+.slider{gap:6px}
+.slider .nudge{flex:none;padding:0;width:22px;min-height:26px;border-radius:5px}
+.slider input[type=number]{width:89px}
+input[type=range]{--pct:50%}
+.tools{gap:2px;max-width:100%}
+.tools button.question{margin:0 3px 0 -3px;width:16px;min-width:16px;height:16px;min-height:16px;font-size:10px}
+.tools .icon{padding:3px}
+.plot .between h3{flex:1 1 176px}
+#findDemo,#helpQuery{width:100%;margin-bottom:8px}
+#demoList button{display:block;text-align:left;width:100%;padding-bottom:2px}
+#demoList small{display:block;margin:0 10px 8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+#helpMatches summary{overflow-wrap:anywhere}
+#dialog{max-height:90dvh;overflow:auto}
+.running{margin-top:5px;font-variant-numeric:tabular-nums;color:var(--quiet)}
+.running b{color:var(--ink)}
+.validation .yes .link{color:#087d58}
+[data-theme="1"] .validation .yes .link{color:#70e1bd}
+.validation .warn .link{color:#965d07}
+[data-theme="1"] .validation .warn .link{color:#f8cb75}
+.validation .na .link{color:var(--quiet)}
+#guide .row{position:sticky;top:0;background:var(--paper);padding:4px 0}
+#guide td,.validation td{overflow-wrap:anywhere}
+.controls .param:focus-within{outline:2px solid var(--pale);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+ .refreshed,.running b{animation:markValue .65s ease-out}
+ @keyframes markValue{from{background:var(--pale);color:var(--accent)}}
+}
+@media(min-width:821px) and (max-height:815px){
+ .focused .demo{line-height:1.28}
+ .focused .demo details{margin:5px 0}
+ .focused .demo .row,.focused .demo p{margin:3px 0}
+ .focused .demo button,.focusbar button{padding:3px 7px;min-height:25px}
+ .focused .demo .overline{float:right;margin-left:12px}
+ .focused .plot{padding:9px 16px}
+ .focused .legend{margin:6px 0}
+ .focused article:has(.demo) .chart{height:clamp(245px,calc(100dvh - 400px),450px)}
+ .focused .demo:not(:has(details[open]))>.link{float:right}
+ .focused .demo{position:relative}
+ .focused .demo .running{font-size:13px}
+}
+@media(max-width:1020px){.workbar{gap:8px}.focused .demo>.link{position:static!important}}
+@media(max-width:520px){.tools button.question{margin:0 4px}.workbar button{padding:4px 6px}.controlmeta{font-size:12px}.slider{gap:4px}}
+@media print{.reopen,.question,.demo button,.workbar,.focusbar{display:none!important}}
+

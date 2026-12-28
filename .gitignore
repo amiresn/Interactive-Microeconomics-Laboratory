@@ -1,0 +1,41 @@
+# Editor settings and local secrets
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.swp
+.aws/
+.codex/
+.agents/
+
+# Local textbook copies, scans, private working material and archives
+*.djvu
+*.djv
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+/extracted/
+/sources/
+/checkpoints/
+/private/
+/local/
+/*.pdf
+
+# Reproducible development outputs
+/dist/
+/presentation_assets/
+/tools/capture.json
+/tests/output/
+/coverage/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
