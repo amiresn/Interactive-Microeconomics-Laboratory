@@ -152,10 +152,6 @@ function sources() {
         + card('Presentations', [
             ['Presentation_Links.html', 'Demonstrations, equations and graphs'],
             ['docs/Presentation.html', 'Printable handout for three presenters'],
-            ['docs/PRESENTATION_GUIDE.md', 'Presentation guide'],
-            ['docs/PRESENTATION_HANDOFF.md', 'Detailed scripts and teaching notes'],
-            ['docs/Welfare_Live_FA.pdf', 'Persian live script (PDF)'],
-            ['docs/Welfare_Guide_FA.pdf', 'Persian study guide (PDF)'],
         ].map(([file, label]) => '<p>' + link(file, label) + '</p>').join(''))
         + card('Local documentation', '<p>' + link('README.md', 'Getting started') + '</p>' +
             notes.map(([file, label]) => '<p>' + link('docs/' + file + '.md', label) + '</p>').join(''))

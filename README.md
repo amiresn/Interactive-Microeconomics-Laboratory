@@ -24,8 +24,6 @@ The application runs directly from disk on Windows, macOS and Linux. JavaScript 
 
 </div>
 
-[متن فارسی روخوانی در ۹ صفحه](docs/Welfare_Live_FA.pdf) · [راهنمای جامع فارسی در ۱۷۵ صفحه](docs/Welfare_Guide_FA.pdf)
-
 ## Try one exchange
 
 Open **Scenario library**, search for **`WEL-EDGE-003`** and select it. Both consumers have the utility index $U(x,y)=\sqrt{xy}$. The economy has 100 units of each good. Read consumer I from the bottom left and consumer II from the top right.
@@ -82,7 +80,7 @@ A script link recreates the selected step. To transfer manual changes between ma
 
 ## Teach a three-part seminar
 
-The **Present** player contains 20 scenes with five stages each. The independent **Scenario library** offers 30 shorter, fixed experiments. The presentation guide describes both workflows.
+The **Present** player contains 20 scenes with five stages each. The independent **Scenario library** offers 30 shorter, fixed experiments.
 
 | Presenter | Scenes | Equations | Demonstrations to rehearse |
 | --- | --- | --- | --- |
@@ -116,7 +114,6 @@ These finite changes use constant rates. Tangency alone does not establish globa
 
 | Resource | Contents |
 | --- | --- |
-| [Presentation guide](docs/PRESENTATION_GUIDE.md) · [Full handoff](docs/PRESENTATION_HANDOFF.md) | Live scripts, alternatives, sample slides, numerical tables and oral questions |
 | [Reading guide](docs/SOURCE_INDEX.md) · [Prerequisites](docs/PREREQUISITES.md) | Page map and supporting relationships from earlier chapters |
 | [Equation index](docs/EQUATION_INDEX.md) · [Coverage](docs/EQUATION_COVERAGE.md) · [Dependencies](docs/DEPENDENCY_MAP.md) | Original notation, modern equivalents, model links and derivations |
 | [Mathematical models](docs/MATHEMATICAL_MODELS.md) · [Numerical methods](docs/NUMERICAL_METHODS.md) · [Limitations](docs/LIMITATIONS.md) | Assumptions, solver behavior, conventions and boundaries |
@@ -142,7 +139,7 @@ The application is plain HTML, CSS and JavaScript. The shipped `index.html` load
 | `src/` | Economic models, numerical routines, SVG plots, validation and interaction |
 | `data/` | Equation registry, scenario definitions and checked reference values |
 | `assets/` | Layout, themes and print styles |
-| `docs/` | Study materials, presenter PDFs and the standalone handout |
+| `docs/` | Study materials and the standalone handout |
 | `tests/` · `tools/` | Model checks, optional browser tests and reproducible exports |
 
 For development, create a branch from `master`. With Node.js 20 or newer, run `node tests/run.cjs` at the repository root. The default suite has no npm dependencies. Include a reproducible scenario or a regression test with changes to a mathematical result. See [development notes](docs/DEVELOPMENT.md) for the optional tools.
